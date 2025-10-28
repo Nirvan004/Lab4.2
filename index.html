@@ -18,7 +18,7 @@
         const shoppingList=[]
 
         function addItem(){
-            const input= document.getElementByID("input");
+            const input= document.getElementById("input");
             let item=input.value.toLowerCase();
             if (shoppingList.includes(item)){
                 alert("item already listed");
@@ -35,7 +35,7 @@
         }
         function displayList() {
             const listItems = shoppingList.map(item => `<li>${item}</li>`).join('');
-            document.getElementByID("shoppingListDisplay").innerHTML = listItems;
+            document.getElementById("shoppingListDisplay").innerHTML = listItems;
         }
         function filterItems(search){
             founditems=[]
