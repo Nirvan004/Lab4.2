@@ -12,3 +12,14 @@ Create an HTML page with an input field, an “Add Item” button, and an unorde
 Write a JavaScript function that adds items to the array and updates the displayed list dynamically when the button is clicked.
 Write another function that removes the last item and updates the displayed list when a “Remove Last Item” button is clicked.
 */
+const shoppingList=[]
+
+function addItem(item){
+    shoppingList.push(item);
+}
+function removeItem(){
+    shoppingList.pop();
+}
+function displayList() {
+    return shoppingList
+}
