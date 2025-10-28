@@ -3,9 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Shopping List Tool</title>
 </head>
 <body>
-    
+    <h1>Shopping List</h1>
+
+    <input type="text" id="input" placeholder="Enter an item">
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+
+    <ul id="shoppingListDisplay"></ul>
+
+    <script>
+        const shoppingList=[]
+
+        function addItem(item){
+            item=item.toLowerCase();
+            if (shoppingList.includes(item)){
+            return "item already listed";
+            }
+            else{
+                shoppingList.push(item);
+                return "added item";
+            }
+        }
+        function removeItem(){
+            shoppingList.pop();
+        }
+        function displayList() {
+            return shoppingList
+        }
+
+        function filterItems(search){
+            founditems=[]
+            search=search.toLowerCase();
+            for (let i=0; i<shoppingList.length; i++){
+                if (shoppingList[i].includes(search)){
+                    founditems.push(shoppingList[i])
+                }
+            }
+            return founditems;
+        }
+    </script>
 </body>
 </html>
