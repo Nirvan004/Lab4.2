@@ -30,3 +30,14 @@ function removeItem(){
 function displayList() {
     return shoppingList
 }
+
+function filterItems(search){
+    founditems=[]
+    search=search.toLowerCase();
+    for (let i=0; i<shoppingList.length; i++){
+        if (shoppingList.includes(search)){
+            founditems.push(search)
+        }
+    }
+    return founditems;
+}
