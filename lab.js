@@ -15,7 +15,14 @@ Write another function that removes the last item and updates the displayed list
 const shoppingList=[]
 
 function addItem(item){
-    shoppingList.push(item);
+    item=item.toLowerCase();
+    if (shoppingList.includes(item)){
+        return "item already listed";
+    }
+    else{
+        shoppingList.push(item);
+        return "added item";
+    }
 }
 function removeItem(){
     shoppingList.pop();
