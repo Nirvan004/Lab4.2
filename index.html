@@ -19,9 +19,9 @@
 
         function addItem(){
             const input= document.getElementByID("input");
-            item=input.value.toLowerCase();
+            let item=input.value.toLowerCase();
             if (shoppingList.includes(item)){
-            return "item already listed";
+                alert("item already listed");
             }
             else{
                 shoppingList.push(item);
@@ -31,11 +31,11 @@
         }
         function removeItem(){
             shoppingList.pop();
-            displayList;
+            displayList();
         }
         function displayList() {
             const listItems = shoppingList.map(item => `<li>${item}</li>`).join('');
-            document.getElementById("shoppingListDisplay").innerHTML = `<ul>${listItems}</ul>`;
+            document.getElementByID("shoppingListDisplay").innerHTML = listItems;
         }
         function filterItems(search){
             founditems=[]
