@@ -35,7 +35,7 @@ function filterItems(search){
     founditems=[]
     search=search.toLowerCase();
     for (let i=0; i<shoppingList.length; i++){
-        if (shoppingList.includes(search)){
+        if (shoppingList[i].includes(search)){
             founditems.push(shoppingList[i])
         }
     }
