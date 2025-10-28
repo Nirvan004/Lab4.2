@@ -31,9 +31,9 @@
             shoppingList.pop();
         }
         function displayList() {
-            return shoppingList
+            const listItems = shoppingList.map(item => `<li>${item}</li>`).join('');
+            document.getElementById("shoppingListDisplay").innerHTML = `<ul>${listItems}</ul>`;
         }
-
         function filterItems(search){
             founditems=[]
             search=search.toLowerCase();
