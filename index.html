@@ -17,18 +17,21 @@
     <script>
         const shoppingList=[]
 
-        function addItem(item){
-            item=item.toLowerCase();
+        function addItem(){
+            const input= document.getElementByID("input");
+            item=input.value.toLowerCase();
             if (shoppingList.includes(item)){
             return "item already listed";
             }
             else{
                 shoppingList.push(item);
-                return "added item";
+                input.value="";
+                displayList();
             }
         }
         function removeItem(){
             shoppingList.pop();
+            displayList;
         }
         function displayList() {
             const listItems = shoppingList.map(item => `<li>${item}</li>`).join('');
